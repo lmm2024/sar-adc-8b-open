@@ -1,0 +1,39 @@
+{
+  "schema": "plain-analog-pdk-upstream/1",
+  "id": "ihp_sg13g2",
+  "description": "The complete public IHP SG13G2 tree is mounted as an external overlay. The tracked pack contains the PlainAnalog adapter contract and local smoke runner.",
+  "provenance": {
+    "foundry": "IHP",
+    "pdk_repo": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "pdk_commit": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+    "license": "Apache-2.0",
+    "maturity": "early access"
+  },
+  "private_root": {
+    "environment": "PLAIN_ANALOG_PRIVATE_PDK_HOME",
+    "pack_id": "ihp_sg13g2",
+    "required_subtree": "ihp-sg13g2",
+    "local_validation_root": "private_pdk/ihp_sg13g2"
+  },
+  "overlays": [
+    {
+      "target_path": "frontend/models",
+      "upstream_subpaths": ["libs.tech/ngspice", "libs.ref/sg13g2_stdcell/spice"],
+      "purpose": "ngspice PSP103 model libraries, OSDI runtime files and SG13G2 standard-cell spice views"
+    }
+  ],
+  "full_tree_capabilities": [
+    "libs.tech/ngspice",
+    "libs.tech/klayout",
+    "libs.tech/magic",
+    "libs.tech/netgen",
+    "libs.tech/gdsfactory",
+    "libs.tech/openems",
+    "libs.ref/sg13g2_stdcell",
+    "libs.ref/sg13g2_io",
+    "libs.ref/sg13g2_sram",
+    "libs.ref/sg13g2_pr",
+    "libs.qa"
+  ],
+  "notes": "The historical Docker image digest is retained in SOURCE_INVENTORY.json only. Docker is not required to obtain or mount this upstream tree."
+}

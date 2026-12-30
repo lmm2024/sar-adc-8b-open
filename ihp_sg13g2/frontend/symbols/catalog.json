@@ -1,0 +1,10 @@
+{
+  "node": "ihp_sg13g2",
+  "package": "pdk-ihp-sg13g2",
+  "version": "0.1",
+  "count": 2,
+  "cells": [
+    {"cell":"sg13_lv_nmos","terminals":["D","G","S","B"],"symbol":"IHP_SG13G2_nmos","model":"sg13_lv_nmos","pins":[{"name":"D","x":2,"y":3,"direction":"inout"},{"name":"G","x":-2,"y":0,"direction":"input"},{"name":"S","x":2,"y":-3,"direction":"inout"},{"name":"B","x":2,"y":0,"direction":"inout"}],"family":"nmos","selectors":["sg13_lv_nmos"],"order":"spice","source":"IHP Open PDK"},
+    {"cell":"sg13_lv_pmos","terminals":["D","G","S","B"],"symbol":"IHP_SG13G2_pmos","model":"sg13_lv_pmos","pins":[{"name":"D","x":2,"y":-3,"direction":"inout"},{"name":"G","x":-2,"y":0,"direction":"input"},{"name":"S","x":2,"y":3,"direction":"inout"},{"name":"B","x":2,"y":0,"direction":"inout"}],"family":"pmos","selectors":["sg13_lv_pmos"],"order":"spice","source":"IHP Open PDK"}
+  ]
+}

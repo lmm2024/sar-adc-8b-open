@@ -1,0 +1,22 @@
+﻿@RNL(type="header") {
+  @VERSION("0.4");
+  @PACKAGE(name="pdk-ihp-sg13g2", version="0.1");
+  @DEVICE(name="sg13_lv_nmos", model="sg13_lv_nmos", terminals=["D", "G", "S", "B"], type="nmos");
+  @DEVICE(name="sg13_lv_pmos", model="sg13_lv_pmos", terminals=["D", "G", "S", "B"], type="pmos");
+}
+@RNL {
+  $IHP_SG13G2_nmos = @DEFINE-SYMBOL {
+    %D = (2, 3) @PIN(terminal="D", direction="right");
+    %G = (-2, 0) @PIN(terminal="G", direction="left");
+    %S = (2, -3) @PIN(terminal="S", direction="right");
+    %B = (2, 0) @PIN(terminal="B", direction="right");
+    (0, 0) @RECTANGLE(width=2, height=4);
+  };
+  $IHP_SG13G2_pmos = @DEFINE-SYMBOL {
+    %D = (2, -3) @PIN(terminal="D", direction="right");
+    %G = (-2, 0) @PIN(terminal="G", direction="left");
+    %S = (2, 3) @PIN(terminal="S", direction="right");
+    %B = (2, 0) @PIN(terminal="B", direction="right");
+    (0, 0) @RECTANGLE(width=2, height=4);
+  };
+}

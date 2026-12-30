@@ -1,0 +1,11 @@
+{
+  "schema": "laylark.eval_config",
+  "schema_version": "0.2",
+  "entry_root": "app",
+  "entry_file": "main.lyk",
+  "entry_name": "main",
+  "roots": {
+    "app": {"path":"app","mounts":{"pdk":"tech"}},
+    "tech": {"path":"tech","maturity":"placeholder"}
+  }
+}

@@ -1,0 +1,58 @@
+{
+    "schema":  "ihp-sg13g2-local-validation/1",
+    "pack_id":  "ihp_sg13g2",
+    "pack_version":  "0.1.0-dev",
+    "source_commit":  "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+    "simulator":  "ngspice 47",
+    "model_runtime":  [
+                          "PSP103 OSDI",
+                          "PSP103-NQS OSDI"
+                      ],
+    "test":  "tests/ngspice_smoke.py",
+    "corners":  {
+                    "tt":  {
+                               "ok":  true,
+                               "out_max_v":  1.28819,
+                               "out_min_v":  -0.0718298
+                           },
+                    "ss":  {
+                               "ok":  true,
+                               "out_max_v":  1.29111,
+                               "out_min_v":  -0.0769544
+                           },
+                    "ff":  {
+                               "ok":  true,
+                               "out_max_v":  1.28355,
+                               "out_min_v":  -0.0669161
+                           }
+                },
+    "diagnostics":  [
+
+                    ],
+    "physical_verification":  {
+                                  "layout":  "external",
+                                  "drc":  "external",
+                                  "lvs":  "external",
+                                  "pex":  "external"
+                              },
+    "limitations":  [
+                        "The PDK remains placeholder maturity.",
+                        "The local smoke uses external platform-specific OSDI runtime files from the local ngspice installation.",
+                        "Only LV MOS TT/SS/FF model corners are exercised.",
+                        "No PVT temperature sweep, mismatch, passive, bipolar, PCell, DRC, LVS or PEX capability is claimed."
+                    ],
+    "plainanalog_pack_check":  {
+                                   "ok":  true,
+                                   "files_verified":  19,
+                                   "archive_variant":  "adapter",
+                                   "archive_sha256":  "fa21597e6b63f8497eca4fd89f07263ff14e0cbb845db44c851a684978a8e36b"
+                               },
+    "tool_check_note":  "The current machine rnl 0.5.5 parser accepts RNL 0.2/0.3 only, while PlainAnalog pack files target RNL 0.4. Full tool check must be rerun after installing the PlainAnalog pinned toolchain.",
+    "full_upstream_root":  "private_pdk/ihp_sg13g2",
+    "full_upstream_smoke":  {
+                                "tt":  true,
+                                "ss":  true,
+                                "ff":  true,
+                                "source":  "IHP Open PDK libs.tech/ngspice/models"
+                            }
+}

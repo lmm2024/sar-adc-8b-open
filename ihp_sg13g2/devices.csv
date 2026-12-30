@@ -1,0 +1,3 @@
+﻿cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join
+sg13_lv_nmos,sg13_lv_nmos,IHP_SG13G2_nmos,D G S B,upstream_model_lib,,,external
+sg13_lv_pmos,sg13_lv_pmos,IHP_SG13G2_pmos,D G S B,upstream_model_lib,,,external

@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "operation": "verify",
+  "provider": "ihp_sg13g2",
+  "status": "ok",
+  "cells": ["sg13_lv_nmos", "sg13_lv_pmos"],
+  "boundary_cases": ["minimum_l", "minimum_w", "finger_width"]
+}

@@ -1,0 +1,29 @@
+﻿{
+  "schema": "plain-analog-pex-stack/1",
+  "pdk_id": "ihp_sg13g2",
+  "source": "published-tech-lef",
+  "source_url": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/master/flow/platforms/ihp-sg13g2/lef/sg13g2_tech.lef",
+  "source_file": "verification/pex/source/sg13g2_tech.lef",
+  "source_sha256": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc",
+  "dbu_um": 0.001,
+  "substrate_net": "VSS",
+  "notes": "Nominal BEOL RC values are transcribed from the IHP-authored SG13G2 technology LEF. CPERSQDIST and EDGECAPACITANCE are converted from pF to fF. Coupling entries use the published edge-capacitance value as the minimum-space fringe term.",
+  "layers": [
+    {"name":"Metal1","gds":[8,0],"r_sheet_ohm_sq":0.135,"c_area_fF_um2":0.0349,"c_fringe_fF_um":0.0316,"c_lateral_fF_um_at_min_s":0.0316,"min_space_um":0.18,"max_coupling_dist_um":8,"label_gds":[8,2]},
+    {"name":"Metal2","gds":[10,0],"r_sheet_ohm_sq":0.103,"c_area_fF_um2":0.0181,"c_fringe_fF_um":0.0447,"c_lateral_fF_um_at_min_s":0.0447,"min_space_um":0.21,"max_coupling_dist_um":8,"label_gds":[10,2]},
+    {"name":"Metal3","gds":[30,0],"r_sheet_ohm_sq":0.103,"c_area_fF_um2":0.012,"c_fringe_fF_um":0.0448,"c_lateral_fF_um_at_min_s":0.0448,"min_space_um":0.21,"max_coupling_dist_um":8,"label_gds":[30,2]},
+    {"name":"Metal4","gds":[50,0],"r_sheet_ohm_sq":0.103,"c_area_fF_um2":0.00894,"c_fringe_fF_um":0.045,"c_lateral_fF_um_at_min_s":0.045,"min_space_um":0.21,"max_coupling_dist_um":8,"label_gds":[50,2]},
+    {"name":"Metal5","gds":[67,0],"r_sheet_ohm_sq":0.103,"c_area_fF_um2":0.00713,"c_fringe_fF_um":0.0437,"c_lateral_fF_um_at_min_s":0.0437,"min_space_um":0.21,"max_coupling_dist_um":8,"label_gds":[67,2]},
+    {"name":"TopMetal1","gds":[126,0],"r_sheet_ohm_sq":0.021,"c_area_fF_um2":0.00564,"c_fringe_fF_um":0.0508,"c_lateral_fF_um_at_min_s":0.0508,"min_space_um":1.64,"max_coupling_dist_um":8,"label_gds":[126,2]},
+    {"name":"TopMetal2","gds":[134,0],"r_sheet_ohm_sq":0.0145,"c_area_fF_um2":0.00323,"c_fringe_fF_um":0.0418,"c_lateral_fF_um_at_min_s":0.0418,"min_space_um":2.0,"max_coupling_dist_um":8,"label_gds":[134,2]}
+  ],
+  "vias": [
+    {"name":"Cont","gds":[6,0],"lower":"GatPoly/Activ","upper":"Metal1","r_via_ohm":22.0},
+    {"name":"Via1","gds":[19,0],"lower":"Metal1","upper":"Metal2","r_via_ohm":20.0},
+    {"name":"Via2","gds":[29,0],"lower":"Metal2","upper":"Metal3","r_via_ohm":20.0},
+    {"name":"Via3","gds":[49,0],"lower":"Metal3","upper":"Metal4","r_via_ohm":20.0},
+    {"name":"Via4","gds":[66,0],"lower":"Metal4","upper":"Metal5","r_via_ohm":20.0},
+    {"name":"TopVia1","gds":[125,0],"lower":"Metal5","upper":"TopMetal1","r_via_ohm":4.0},
+    {"name":"TopVia2","gds":[133,0],"lower":"TopMetal1","upper":"TopMetal2","r_via_ohm":2.2}
+  ]
+}

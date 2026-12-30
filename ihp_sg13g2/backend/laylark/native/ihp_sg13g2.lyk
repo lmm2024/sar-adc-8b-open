@@ -1,0 +1,104 @@
+from __future__ import laylark_0_2
+
+# IHP SG13G2 public layer map. Dimensions are in micrometres and rounded to 5 nm.
+class IHP_SG13G2(BaseTech):
+    dbu = 1 * nm
+    grid = 5 * nm
+    l_activ = layer(1, 0)
+    l_nsd = layer(7, 0)
+    l_m1 = layer(8, 0)
+    l_m2 = layer(10, 0)
+    l_psd = layer(14, 0)
+    l_cont = layer(6, 0)
+    l_poly = layer(5, 0)
+    l_nwell = layer(31, 0)
+    l_v1 = layer(19, 0)
+    l_v2 = layer(29, 0)
+    l_v3 = layer(49, 0)
+    l_v4 = layer(66, 0)
+    l_m3 = layer(30, 0)
+    l_m4 = layer(50, 0)
+    l_m5 = layer(67, 0)
+    l_tm1 = layer(126, 0)
+    l_tm2 = layer(134, 0)
+
+    connectivity = connectivity(
+        conductors=[l_activ, l_poly, l_m1, l_m2, l_m3, l_m4, l_m5, l_tm1, l_tm2],
+        connect=[
+            connect(l_cont, [l_activ, l_poly], l_m1),
+            connect(l_v1, l_m1, l_m2),
+            connect(l_v2, l_m2, l_m3),
+            connect(l_v3, l_m3, l_m4),
+            connect(l_v4, l_m4, l_m5),
+        ],
+    )
+
+    def _contacts(self, x: num, y: num, w: num, name: str):
+        size = 0.16
+        place(box((x, y), (x + size, y + size)), layer=self.l_cont)
+        place(box((x - 0.07, y - 0.07), (x + size + 0.07, y + size + 0.07)), layer=self.l_m1)
+        place(pin(name, layer=self.l_m1, shape=box((x - 0.07, y - 0.07), (x + size + 0.07, y + size + 0.07))))
+
+    @cell(name="sg13_lv_nmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def nmos(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        if w < 0.15 or l < 0.13 or nf < 1:
+            fail("SG13G2 LV NMOS is below the public minimum")
+        finger = w / nf
+        if finger < 0.15:
+            fail("SG13G2 LV NMOS finger width is below 0.15 um")
+        sd = 0.34
+        span = 2 * sd + nf * l + (nf - 1) * 0.31
+        diff = box((0, 0), (span, finger))
+        place(diff, layer=self.l_activ)
+        place(diff.grow(0.16), layer=self.l_nsd)
+        for i in range(nf):
+            x = sd + i * (l + 0.34)
+            place(box((x, -0.22), (x + l, finger + 0.22)), layer=self.l_poly)
+        # Source/drain terminals on alternating diffusion regions.
+        for i in range(nf + 1):
+            x = 0.08 if i == 0 else (span - 0.24 if i == nf else sd + (i - 1) * (l + 0.34) + l + 0.08)
+            self._contacts(x, max(0.05, finger / 2 - 0.08), finger, "S" if i % 2 == 0 else "D")
+        gate_x = sd + (l / 2)
+        self._contacts(gate_x, finger + 0.60, 0.16, "G")
+        place(pin("B", layer=self.l_m1, shape=box((-0.35, -0.65), (span + 0.35, -0.48))))
+
+    @cell(name="sg13_lv_pmos_w{name_num(w)}_l{name_num(l)}_nf{nf}")
+    def pmos(self, w: num = 0.6, l: num = 0.13, nf: int = 1) -> Structure:
+        if w < 0.15 or l < 0.13 or nf < 1:
+            fail("SG13G2 LV PMOS is below the public minimum")
+        finger = w / nf
+        if finger < 0.15:
+            fail("SG13G2 LV PMOS finger width is below 0.15 um")
+        sd = 0.34
+        span = 2 * sd + nf * l + (nf - 1) * 0.31
+        diff = box((0, 0), (span, finger))
+        place(diff, layer=self.l_activ)
+        place(diff.grow(0.16), layer=self.l_psd)
+        place(diff.grow(0.43), layer=self.l_nwell)
+        for i in range(nf):
+            x = sd + i * (l + 0.34)
+            place(box((x, -0.22), (x + l, finger + 0.22)), layer=self.l_poly)
+        for i in range(nf + 1):
+            x = 0.08 if i == 0 else (span - 0.24 if i == nf else sd + (i - 1) * (l + 0.34) + l + 0.08)
+            self._contacts(x, max(0.05, finger / 2 - 0.08), finger, "S" if i % 2 == 0 else "D")
+        gate_x = sd + (l / 2)
+        self._contacts(gate_x, finger + 0.60, 0.16, "G")
+        place(pin("B", layer=self.l_m1, shape=box((-0.35, -0.65), (span + 0.35, -0.48))))
+
+    @cell(name="sg13_via_m1_m2")
+    def via_m1_m2(self) -> Structure:
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m1)
+        place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v1)
+        place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m2)
+
+    @cell(name="sg13_ptap_l{name_num(l)}")
+    def ptap(self, l: num = 1.5) -> Structure:
+        if l < 0.78:
+            fail("SG13G2 PTAP length is below the public minimum")
+        body = box((0, 0), (l, 0.78))
+        place(body, layer=self.l_activ)
+        place(body.grow(0.16), layer=self.l_psd)
+        place(box((0.18, 0.31), (0.34, 0.47)), layer=self.l_cont)
+        place(box((0.11, 0.24), (0.41, 0.54)), layer=self.l_m1)
+        place(pin("B", layer=self.l_m1, shape=box((0.11, 0.24), (0.41, 0.54))))
+tech_impl = IHP_SG13G2

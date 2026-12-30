@@ -1,0 +1,15 @@
+from __future__ import laylark_0_2
+load("@native/ihp_sg13g2.lyk", "IHP_SG13G2")
+
+@cell(tech=IHP_SG13G2, name="devices")
+def devices() -> Structure:
+    t = tech()
+    place(t.nmos(0.6, 0.13, 1), x=0)
+    place(t.pmos(0.6, 0.13, 1), x=5)
+    place(t.via_m1_m2(), x=10)
+    place(t.ptap(1.5), x=-2, y=-2)
+    assert_count(sel.self_pins(layer=t.l_m1), 9, name="ihp_m1_terminals")
+
+@entry(tech=IHP_SG13G2, dbu=IHP_SG13G2.dbu, grid=IHP_SG13G2.grid)
+def main():
+    place(devices())

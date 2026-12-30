@@ -1,0 +1,129 @@
+{
+    "schema": "plain-analog-pdk/1",
+    "id": "ihp_sg13g2",
+    "version": "0.1.0-dev",
+    "title": "IHP SG13G2 Open Source PDK adapter",
+    "license": "Apache-2.0",
+    "license_files": [
+        "LICENSE"
+    ],
+    "pack_kind": "adapter",
+    "maturity": "reviewed",
+    "description": "PlainAnalog adapter for the public IHP SG13G2 open PDK. Includes validated ngspice model access, RNL symbols, display-free primitive callbacks, and a native Laylark LV CMOS device fixture. Large upstream trees remain referenced through upstream.json.",
+    "process": {
+        "stack": "SG13G2 5 thin metal + 2 thick metal + MIM",
+        "dbu_nm": 1,
+        "grid_nm": 5,
+        "nominal_vdd_v": 1.2,
+        "feature_size_nm": 130
+    },
+    "symbols": {
+        "package": "pdk-ihp_sg13g2",
+        "version": "0.1",
+        "count": 2,
+        "pins": 8
+    },
+    "layouts": {
+        "main": 1
+    },
+    "upstream": "upstream.json",
+    "capabilities": {
+        "models": {
+            "status": "external",
+            "tool": "ngspice 47 + PSP103 OSDI",
+            "entries": [
+                "upstream.json"
+            ],
+            "corners": [
+                "tt",
+                "ss",
+                "ff"
+            ],
+            "notes": "The full IHP upstream tree is now available as an external overlay. The tracked pack retains only the adapter contract; a full bundle can overlay libs.tech/ngspice and the standard-cell spice views."
+        },
+        "simulation": {
+            "status": "external",
+            "tool": "ngspice 47",
+            "entries": [
+                "tests/ngspice_smoke.py"
+            ],
+            "corners": [
+                "tt",
+                "ss",
+                "ff"
+            ],
+            "notes": "The smoke runner requires PSP103 and PSP103-NQS OSDI plugins supplied by the local ngspice installation."
+        },
+        "callbacks": {
+            "status": "ready",
+            "tool": "Python 3.9+",
+            "entries": [
+                "frontend/callbacks/callback.py",
+                "frontend/callbacks/tested.json",
+                "frontend/callbacks/README.md"
+            ],
+            "notes": "Display-free parameter validation for sg13_lv_nmos and sg13_lv_pmos, including minimum, maximum and finger-width boundaries."
+        },
+        "symbols": {
+            "status": "partial",
+            "tool": "RNL 0.4",
+            "entries": [
+                "frontend/symbols/README.md"
+            ],
+            "notes": "The first adapter exposes only the four-terminal LV NMOS and PMOS model interfaces."
+        },
+        "layout": {
+            "status": "ready",
+            "tool": "Laylark 0.2",
+            "entries": [
+                "backend/laylark/main.json",
+                "backend/laylark/app/main.lyk",
+                "backend/laylark/native/ihp_sg13g2.lyk",
+                "backend/samples/main.gds"
+            ],
+            "notes": "First reviewed SG13G2 native fixture with LV NMOS, LV PMOS and M1-M2 via. Laylark full build and replay pass with one assertion. The full IHP PCell catalog remains an external follow-up.",
+            "laylark_root": "backend/laylark",
+            "laylark_entry": "native/ihp_sg13g2.lyk"
+        },
+        "drc": {
+            "status": "ready",
+            "tool": "pa-verify + IHP Open PDK rule deck",
+            "entries": [
+                "verification/run_drc.py",
+                "verification/cases.json",
+                "verification/drc/README.md"
+            ],
+            "notes": "Native main.gds passes the public IHP SG13G2 DRC deck with 560 rules and zero violations."
+        },
+        "lvs": {
+            "status": "ready",
+            "tool": "pa-verify + IHP KLayout/Netgen rule deck",
+            "entries": [
+                "verification/run_lvs.py",
+                "verification/cases.json",
+                "verification/lvs/README.md",
+                "verification/samples/sg13_lv_nmos"
+            ],
+            "notes": "The public sg13_lv_nmos extraction fixture matches its CDL with seven devices, 22 pins and zero mismatches."
+        },
+        "pex": {
+            "status": "ready",
+            "tool": "PlainAnalog PEX stack + IHP OpenRCX/Magic extraction data",
+            "entries": [
+                "verification/pex/stack.json",
+                "verification/pex/source/sg13g2_tech.lef",
+                "verification/pex/README.md"
+            ],
+            "notes": "Nominal BEOL RC stack covers Metal1 through Metal5, TopMetal1/2 and all via levels. Device-specific extraction remains in the full upstream overlay."
+        },
+        "stdcells": {
+            "status": "external",
+            "tool": "ngspice/RNL/Laylark",
+            "entries": [
+                "upstream.json"
+            ],
+            "cell_count": 84,
+            "notes": "The full overlay carries 84 public SG13G2 standard-cell entries with GDS, LEF, CDL and six Liberty corners."
+        }
+    }
+}

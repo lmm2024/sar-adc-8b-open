@@ -1,0 +1,22 @@
+﻿{
+  "schema": "plain-analog-verification/1",
+  "pdk": "ihp_sg13g2",
+  "cases": [
+    {
+      "id": "native-main-drc",
+      "kind": "drc",
+      "gds": "backend/samples/main.gds",
+      "top": "devices",
+      "runner": "verification/run_drc.py"
+    },
+    {
+      "id": "official-lv-nmos-lvs",
+      "kind": "lvs",
+      "gds": "verification/samples/sg13_lv_nmos/sg13_lv_nmos.gds",
+      "schematic": "verification/samples/sg13_lv_nmos/sg13_lv_nmos.cdl",
+      "top": "sg13_lv_nmos",
+      "runner": "verification/run_lvs.py",
+      "source": "IHP-Open-PDK/libs.tech/klayout/tech/lvs/testing/testcases/extraction_checking"
+    }
+  ]
+}

@@ -8,8 +8,12 @@ def devices() -> Structure:
     place(t.pmos(0.6, 0.13, 1), x=5)
     place(t.via_m1_m2(), x=10)
     place(t.ptap(1.5), x=-2, y=-2)
-    assert_count(sel.self_pins(layer=t.l_m1), 9, name="ihp_m1_terminals")
+    place(t.rpoly(2.0, 0.6), x=0, y=-5)
+    place(t.diode(1.0, 1.0), x=10, y=-5)
+    assert_count(sel.self_pins(layer=t.l_m1), 13, name="ihp_m1_terminals")
 
 @entry(tech=IHP_SG13G2, dbu=IHP_SG13G2.dbu, grid=IHP_SG13G2.grid)
 def main():
     place(devices())
+
+

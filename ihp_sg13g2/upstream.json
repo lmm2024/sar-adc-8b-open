@@ -18,8 +18,11 @@
   "overlays": [
     {
       "target_path": "frontend/models",
-      "upstream_subpaths": ["libs.tech/ngspice", "libs.ref/sg13g2_stdcell/spice"],
-      "purpose": "ngspice PSP103 model libraries, OSDI runtime files and SG13G2 standard-cell spice views"
+      "upstream_subpaths": [
+        "libs.tech/ngspice",
+        "libs.ref/sg13g2_stdcell/spice"
+      ],
+      "purpose": "packaged ngspice PSP103 model libraries, OSDI runtime references and SG13G2 standard-cell spice views"
     }
   ],
   "full_tree_capabilities": [
@@ -35,5 +38,11 @@
     "libs.ref/sg13g2_pr",
     "libs.qa"
   ],
-  "notes": "The historical Docker image digest is retained in SOURCE_INVENTORY.json only. Docker is not required to obtain or mount this upstream tree."
+  "notes": "The pack includes all public ngspice libraries and the standard-cell SPICE view. The complete public IHP tree is reproducibly fetched at the pinned commit by scripts/fetch_upstream.py and is required for full official PCell, GDS, LEF, CDL, Liberty, DRC, LVS and extraction coverage.",
+  "fetch": {
+    "script": "scripts/fetch_upstream.py",
+    "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/archive/84374023ee8b4b126bebbba67fcbada0a9c0ff0b.tar.gz",
+    "commit": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b"
+  },
+  "full_tree": "UPSTREAM_INVENTORY.json"
 }

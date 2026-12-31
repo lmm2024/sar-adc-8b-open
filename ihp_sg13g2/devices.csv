@@ -1,3 +1,35 @@
-﻿cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join
-sg13_lv_nmos,sg13_lv_nmos,IHP_SG13G2_nmos,D G S B,upstream_model_lib,,,external
-sg13_lv_pmos,sg13_lv_pmos,IHP_SG13G2_pmos,D G S B,upstream_model_lib,,,external
+cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join,family,source_file
+npn13G2,npn13G2,IHP_SG13G2_npn13G2,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+npn13G2_5t,npn13G2_5t,IHP_SG13G2_npn13G2_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+npn13G2l,npn13G2l,IHP_SG13G2_npn13G2l,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+npn13G2l_5t,npn13G2l_5t,IHP_SG13G2_npn13G2l_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+npn13G2v,npn13G2v,IHP_SG13G2_npn13G2v,c b e bn,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+npn13G2v_5t,npn13G2v_5t,IHP_SG13G2_npn13G2v_5t,c b e bn t,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+pnpMPA,pnpMPA,IHP_SG13G2_pnpMPA,c b e,upstream_subckt_header,generic_bjt,upstream_bjt,upstream,bjt,sg13g2_hbt_mod.lib
+cap_cmim,cap_cmim,IHP_SG13G2_cap_cmim,PLUS MINUS,upstream_subckt_header,generic_capacitor,mim_cap,native,capacitor,capacitors_mod.lib
+cap_rfcmim,cap_rfcmim,IHP_SG13G2_cap_rfcmim,PLUS MINUS bn,upstream_subckt_header,generic_capacitor,mim_cap,native,capacitor,capacitors_mod.lib
+sg13_hv_svaricap,sg13_hv_svaricap,IHP_SG13G2_sg13_hv_svaricap,G1 W G2 bn,upstream_subckt_header,generic_capacitor,mim_cap,native,capacitor,sg13g2_svaricaphv_mod.lib
+dantenna,dantenna,IHP_SG13G2_dantenna,1 2,upstream_subckt_header,generic_diode,diode,native,diode,diodes.lib
+ddnwpsub,ddnwpsub,IHP_SG13G2_ddnwpsub,NWell bn,upstream_subckt_header,generic_diode,diode,native,diode,diodes.lib
+diodevdd_2kv,diodevdd_2kv,IHP_SG13G2_diodevdd_2kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,upstream,diode,sg13g2_esd.lib
+diodevdd_4kv,diodevdd_4kv,IHP_SG13G2_diodevdd_4kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,upstream,diode,sg13g2_esd.lib
+diodevss_2kv,diodevss_2kv,IHP_SG13G2_diodevss_2kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,upstream,diode,sg13g2_esd.lib
+diodevss_4kv,diodevss_4kv,IHP_SG13G2_diodevss_4kv,VDD PAD VSS,upstream_subckt_header,generic_diode,upstream_diode,upstream,diode,sg13g2_esd.lib
+dpantenna,dpantenna,IHP_SG13G2_dpantenna,1 2,upstream_subckt_header,generic_diode,diode,native,diode,diodes.lib
+dpwdnw,dpwdnw,IHP_SG13G2_dpwdnw,isosub NWell,upstream_subckt_header,generic_diode,diode,native,diode,diodes.lib
+schottky_nbl1,schottky_nbl1,IHP_SG13G2_schottky_nbl1,A C S,upstream_subckt_header,generic_diode,diode,native,diode,sg13g2_dschottky_nbl1_mod.lib
+bondpad,bondpad,IHP_SG13G2_bondpad,PAD,upstream_subckt_header,generic_io,upstream_io,upstream,io,sg13g2_bondpad.lib
+nmoscl_2,nmoscl_2,IHP_SG13G2_nmoscl_2,VDD VSS,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,upstream,mos_hv,sg13g2_moslv_mod.lib
+nmoscl_4,nmoscl_4,IHP_SG13G2_nmoscl_4,VDD VSS,upstream_subckt_header,generic_mos_hv,upstream_mos_hv,upstream,mos_hv,sg13g2_moslv_mod.lib
+sg13_hv_nmos,sg13_hv_nmos,IHP_SG13G2_sg13_hv_nmos,d g s b,upstream_subckt_header,generic_mos_hv,hv_nmos,native,mos_hv,sg13g2_moshv_mod.lib
+sg13_hv_pmos,sg13_hv_pmos,IHP_SG13G2_sg13_hv_pmos,d g s b,upstream_subckt_header,generic_mos_hv,hv_pmos,native,mos_hv,sg13g2_moshv_mod.lib
+sg13_lv_nmos,sg13_lv_nmos,IHP_SG13G2_sg13_lv_nmos,d g s b,upstream_subckt_header,generic_mos_lv,nmos,native,mos_lv,sg13g2_moslv_mod.lib
+sg13_lv_pmos,sg13_lv_pmos,IHP_SG13G2_sg13_lv_pmos,d g s b,upstream_subckt_header,generic_mos_lv,pmos,native,mos_lv,sg13g2_moslv_mod.lib
+ntap1,ntap1,IHP_SG13G2_ntap1,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,upstream,resistor,resistors_mod.lib
+ptap1,ptap1,IHP_SG13G2_ptap1,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,upstream,resistor,resistors_mod.lib
+rhigh,rhigh,IHP_SG13G2_rhigh,1 2 bn,upstream_subckt_header,generic_resistor,rpoly,native,resistor,resistors_mod.lib
+Rparasitic,Rparasitic,IHP_SG13G2_Rparasitic,1 2,upstream_subckt_header,generic_resistor,upstream_resistor,upstream,resistor,resistors_mod.lib
+rppd,rppd,IHP_SG13G2_rppd,1 2 bn,upstream_subckt_header,generic_resistor,rpoly,native,resistor,resistors_mod.lib
+rsil,rsil,IHP_SG13G2_rsil,1 2 bn,upstream_subckt_header,generic_resistor,rpoly,native,resistor,resistors_mod.lib
+cparasitic,cparasitic,IHP_SG13G2_cparasitic,PLUS MINUS,upstream_subckt_header,generic_utility,upstream_utility,upstream,utility,capacitors_mod.lib
+isolbox,isolbox,IHP_SG13G2_isolbox,isosub NWell bn,upstream_subckt_header,generic_utility,diode,native,utility,diodes.lib

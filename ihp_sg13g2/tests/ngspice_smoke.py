@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Run the local IHP SG13G2 LV MOS ngspice smoke test."""
 from __future__ import annotations
 import argparse
@@ -14,14 +14,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pack", type=Path, default=Path(__file__).resolve().parents[1])
     ap.add_argument("--ngspice", type=Path, default=Path(os.environ.get("NGSPICE_EXE", "ngspice")))
-    ap.add_argument("--osdi-dir", type=Path, default=Path(os.environ.get("NGSPICE_OSDI_DIR", "")))
-    ap.add_argument("--upstream-root", type=Path, default=Path(os.environ.get("IHP_SG13G2_ROOT", "")))
+    ap.add_argument("--osdi-dir", type=Path, default=(Path(os.environ["NGSPICE_OSDI_DIR"]) if os.environ.get("NGSPICE_OSDI_DIR") else None))
+    ap.add_argument("--upstream-root", type=Path, default=(Path(os.environ["IHP_SG13G2_ROOT"]) if os.environ.get("IHP_SG13G2_ROOT") else None))
     ap.add_argument("--corner", choices=("tt", "ss", "ff"), default="tt")
     args = ap.parse_args()
     pack = args.pack.resolve()
-    upstream_root = args.upstream_root.resolve() if str(args.upstream_root) else None
-    model_src = (upstream_root / "libs.tech" / "ngspice" / "models") if upstream_root else pack / "frontend" / "models"
-    osdi_dir = args.osdi_dir.resolve() if str(args.osdi_dir) else None
+    upstream_root = args.upstream_root.resolve() if args.upstream_root is not None else None
+    model_src = (upstream_root / "libs.tech" / "ngspice" / "models") if upstream_root else (pack / "frontend" / "models" / "libs.tech" / "ngspice" / "models" if (pack / "frontend" / "models" / "libs.tech" / "ngspice" / "models").is_dir() else pack / "frontend" / "models")
+    osdi_dir = args.osdi_dir.resolve() if args.osdi_dir is not None else None
     if osdi_dir is None or not (osdi_dir / "psp103.osdi").is_file() or not (osdi_dir / "psp103_nqs.osdi").is_file():
         raise SystemExit("NGSPICE_OSDI_DIR must contain psp103.osdi and psp103_nqs.osdi")
     if not args.ngspice.is_file():
@@ -51,4 +51,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
 

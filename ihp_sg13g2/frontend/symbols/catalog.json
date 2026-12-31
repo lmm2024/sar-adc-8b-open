@@ -1,10 +1,450 @@
 {
-  "node": "ihp_sg13g2",
-  "package": "pdk-ihp-sg13g2",
-  "version": "0.1",
-  "count": 2,
-  "cells": [
-    {"cell":"sg13_lv_nmos","terminals":["D","G","S","B"],"symbol":"IHP_SG13G2_nmos","model":"sg13_lv_nmos","pins":[{"name":"D","x":2,"y":3,"direction":"inout"},{"name":"G","x":-2,"y":0,"direction":"input"},{"name":"S","x":2,"y":-3,"direction":"inout"},{"name":"B","x":2,"y":0,"direction":"inout"}],"family":"nmos","selectors":["sg13_lv_nmos"],"order":"spice","source":"IHP Open PDK"},
-    {"cell":"sg13_lv_pmos","terminals":["D","G","S","B"],"symbol":"IHP_SG13G2_pmos","model":"sg13_lv_pmos","pins":[{"name":"D","x":2,"y":-3,"direction":"inout"},{"name":"G","x":-2,"y":0,"direction":"input"},{"name":"S","x":2,"y":3,"direction":"inout"},{"name":"B","x":2,"y":0,"direction":"inout"}],"family":"pmos","selectors":["sg13_lv_pmos"],"order":"spice","source":"IHP Open PDK"}
-  ]
+    "schema":  "plain-analog-symbol-catalog/1",
+    "package":  "pdk-ihp-sg13g2",
+    "version":  "0.2",
+    "cells":  [
+                  {
+                      "name":  "npn13G2",
+                      "model":  "npn13G2",
+                      "symbol":  "IHP_SG13G2_npn13G2",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "npn13G2_5t",
+                      "model":  "npn13G2_5t",
+                      "symbol":  "IHP_SG13G2_npn13G2_5t",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn",
+                                   "t"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "npn13G2l",
+                      "model":  "npn13G2l",
+                      "symbol":  "IHP_SG13G2_npn13G2l",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "npn13G2l_5t",
+                      "model":  "npn13G2l_5t",
+                      "symbol":  "IHP_SG13G2_npn13G2l_5t",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn",
+                                   "t"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "npn13G2v",
+                      "model":  "npn13G2v",
+                      "symbol":  "IHP_SG13G2_npn13G2v",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "npn13G2v_5t",
+                      "model":  "npn13G2v_5t",
+                      "symbol":  "IHP_SG13G2_npn13G2v_5t",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e",
+                                   "bn",
+                                   "t"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "pnpMPA",
+                      "model":  "pnpMPA",
+                      "symbol":  "IHP_SG13G2_pnpMPA",
+                      "family":  "bjt",
+                      "pins":  [
+                                   "c",
+                                   "b",
+                                   "e"
+                               ],
+                      "source":  "sg13g2_hbt_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "cap_cmim",
+                      "model":  "cap_cmim",
+                      "symbol":  "IHP_SG13G2_cap_cmim",
+                      "family":  "capacitor",
+                      "pins":  [
+                                   "PLUS",
+                                   "MINUS"
+                               ],
+                      "source":  "capacitors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "cap_rfcmim",
+                      "model":  "cap_rfcmim",
+                      "symbol":  "IHP_SG13G2_cap_rfcmim",
+                      "family":  "capacitor",
+                      "pins":  [
+                                   "PLUS",
+                                   "MINUS",
+                                   "bn"
+                               ],
+                      "source":  "capacitors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "sg13_hv_svaricap",
+                      "model":  "sg13_hv_svaricap",
+                      "symbol":  "IHP_SG13G2_sg13_hv_svaricap",
+                      "family":  "capacitor",
+                      "pins":  [
+                                   "G1",
+                                   "W",
+                                   "G2",
+                                   "bn"
+                               ],
+                      "source":  "sg13g2_svaricaphv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "dantenna",
+                      "model":  "dantenna",
+                      "symbol":  "IHP_SG13G2_dantenna",
+                      "family":  "diode",
+                      "pins":  [
+                                   "1",
+                                   "2"
+                               ],
+                      "source":  "diodes.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "ddnwpsub",
+                      "model":  "ddnwpsub",
+                      "symbol":  "IHP_SG13G2_ddnwpsub",
+                      "family":  "diode",
+                      "pins":  [
+                                   "NWell",
+                                   "bn"
+                               ],
+                      "source":  "diodes.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "diodevdd_2kv",
+                      "model":  "diodevdd_2kv",
+                      "symbol":  "IHP_SG13G2_diodevdd_2kv",
+                      "family":  "diode",
+                      "pins":  [
+                                   "VDD",
+                                   "PAD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_esd.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "diodevdd_4kv",
+                      "model":  "diodevdd_4kv",
+                      "symbol":  "IHP_SG13G2_diodevdd_4kv",
+                      "family":  "diode",
+                      "pins":  [
+                                   "VDD",
+                                   "PAD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_esd.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "diodevss_2kv",
+                      "model":  "diodevss_2kv",
+                      "symbol":  "IHP_SG13G2_diodevss_2kv",
+                      "family":  "diode",
+                      "pins":  [
+                                   "VDD",
+                                   "PAD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_esd.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "diodevss_4kv",
+                      "model":  "diodevss_4kv",
+                      "symbol":  "IHP_SG13G2_diodevss_4kv",
+                      "family":  "diode",
+                      "pins":  [
+                                   "VDD",
+                                   "PAD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_esd.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "dpantenna",
+                      "model":  "dpantenna",
+                      "symbol":  "IHP_SG13G2_dpantenna",
+                      "family":  "diode",
+                      "pins":  [
+                                   "1",
+                                   "2"
+                               ],
+                      "source":  "diodes.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "dpwdnw",
+                      "model":  "dpwdnw",
+                      "symbol":  "IHP_SG13G2_dpwdnw",
+                      "family":  "diode",
+                      "pins":  [
+                                   "isosub",
+                                   "NWell"
+                               ],
+                      "source":  "diodes.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "schottky_nbl1",
+                      "model":  "schottky_nbl1",
+                      "symbol":  "IHP_SG13G2_schottky_nbl1",
+                      "family":  "diode",
+                      "pins":  [
+                                   "A",
+                                   "C",
+                                   "S"
+                               ],
+                      "source":  "sg13g2_dschottky_nbl1_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "bondpad",
+                      "model":  "bondpad",
+                      "symbol":  "IHP_SG13G2_bondpad",
+                      "family":  "io",
+                      "pins":  [
+                                   "PAD"
+                               ],
+                      "source":  "sg13g2_bondpad.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "nmoscl_2",
+                      "model":  "nmoscl_2",
+                      "symbol":  "IHP_SG13G2_nmoscl_2",
+                      "family":  "mos_hv",
+                      "pins":  [
+                                   "VDD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_moslv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "nmoscl_4",
+                      "model":  "nmoscl_4",
+                      "symbol":  "IHP_SG13G2_nmoscl_4",
+                      "family":  "mos_hv",
+                      "pins":  [
+                                   "VDD",
+                                   "VSS"
+                               ],
+                      "source":  "sg13g2_moslv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "sg13_hv_nmos",
+                      "model":  "sg13_hv_nmos",
+                      "symbol":  "IHP_SG13G2_sg13_hv_nmos",
+                      "family":  "mos_hv",
+                      "pins":  [
+                                   "d",
+                                   "g",
+                                   "s",
+                                   "b"
+                               ],
+                      "source":  "sg13g2_moshv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "sg13_hv_pmos",
+                      "model":  "sg13_hv_pmos",
+                      "symbol":  "IHP_SG13G2_sg13_hv_pmos",
+                      "family":  "mos_hv",
+                      "pins":  [
+                                   "d",
+                                   "g",
+                                   "s",
+                                   "b"
+                               ],
+                      "source":  "sg13g2_moshv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "sg13_lv_nmos",
+                      "model":  "sg13_lv_nmos",
+                      "symbol":  "IHP_SG13G2_sg13_lv_nmos",
+                      "family":  "mos_lv",
+                      "pins":  [
+                                   "d",
+                                   "g",
+                                   "s",
+                                   "b"
+                               ],
+                      "source":  "sg13g2_moslv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "sg13_lv_pmos",
+                      "model":  "sg13_lv_pmos",
+                      "symbol":  "IHP_SG13G2_sg13_lv_pmos",
+                      "family":  "mos_lv",
+                      "pins":  [
+                                   "d",
+                                   "g",
+                                   "s",
+                                   "b"
+                               ],
+                      "source":  "sg13g2_moslv_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "ntap1",
+                      "model":  "ntap1",
+                      "symbol":  "IHP_SG13G2_ntap1",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "ptap1",
+                      "model":  "ptap1",
+                      "symbol":  "IHP_SG13G2_ptap1",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "rhigh",
+                      "model":  "rhigh",
+                      "symbol":  "IHP_SG13G2_rhigh",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2",
+                                   "bn"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "Rparasitic",
+                      "model":  "Rparasitic",
+                      "symbol":  "IHP_SG13G2_Rparasitic",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "rppd",
+                      "model":  "rppd",
+                      "symbol":  "IHP_SG13G2_rppd",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2",
+                                   "bn"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "rsil",
+                      "model":  "rsil",
+                      "symbol":  "IHP_SG13G2_rsil",
+                      "family":  "resistor",
+                      "pins":  [
+                                   "1",
+                                   "2",
+                                   "bn"
+                               ],
+                      "source":  "resistors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "cparasitic",
+                      "model":  "cparasitic",
+                      "symbol":  "IHP_SG13G2_cparasitic",
+                      "family":  "utility",
+                      "pins":  [
+                                   "PLUS",
+                                   "MINUS"
+                               ],
+                      "source":  "capacitors_mod.lib",
+                      "status":  "model+symbol"
+                  },
+                  {
+                      "name":  "isolbox",
+                      "model":  "isolbox",
+                      "symbol":  "IHP_SG13G2_isolbox",
+                      "family":  "utility",
+                      "pins":  [
+                                   "isosub",
+                                   "NWell",
+                                   "bn"
+                               ],
+                      "source":  "diodes.lib",
+                      "status":  "model+symbol"
+                  }
+              ]
 }

@@ -1,8 +1,18 @@
 {
-  "schema_version": "1.0",
-  "operation": "verify",
-  "provider": "ihp_sg13g2",
+  "schema": "plain-analog-callback-tests/1",
+  "pdk": "ihp_sg13g2",
   "status": "ok",
-  "cells": ["sg13_lv_nmos", "sg13_lv_pmos"],
-  "boundary_cases": ["minimum_l", "minimum_w", "finger_width"]
+  "cells": 34,
+  "families": [
+    "bjt",
+    "capacitor",
+    "diode",
+    "io",
+    "mos_hv",
+    "mos_lv",
+    "resistor",
+    "utility"
+  ],
+  "rejected_boundary_cases": 2,
+  "source": "frontend/callbacks/callback.py"
 }

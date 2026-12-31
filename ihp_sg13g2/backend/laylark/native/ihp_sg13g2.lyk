@@ -21,9 +21,10 @@ class IHP_SG13G2(BaseTech):
     l_m5 = layer(67, 0)
     l_tm1 = layer(126, 0)
     l_tm2 = layer(134, 0)
+    l_vmim = layer(129, 0)
 
     connectivity = connectivity(
-        conductors=[l_activ, l_poly, l_m1, l_m2, l_m3, l_m4, l_m5, l_tm1, l_tm2],
+        conductors=[l_activ, l_poly, l_m1, l_m2, l_m3, l_m4, l_m5, l_tm1, l_tm2, l_vmim],
         connect=[
             connect(l_cont, [l_activ, l_poly], l_m1),
             connect(l_v1, l_m1, l_m2),
@@ -91,6 +92,40 @@ class IHP_SG13G2(BaseTech):
         place(box((-0.095, -0.095), (0.095, 0.095)), layer=self.l_v1)
         place(box((-0.16, -0.16), (0.16, 0.16)), layer=self.l_m2)
 
+
+    @cell(name="sg13_rpoly")
+    def rpoly(self, l: num = 2.0, w: num = 0.5) -> Structure:
+        if l < 0.5 or w < 0.5:
+            fail("SG13G2 PolyRes geometry is below the public minimum")
+        place(box((0, 0), (l, w)), layer=layer(128, 0))
+        place(box((-0.16, 0.12), (0.16, w - 0.12)), layer=self.l_m1)
+        place(box((l - 0.16, 0.12), (l + 0.16, w - 0.12)), layer=self.l_m1)
+        place(pin("1", layer=self.l_m1, shape=box((-0.16, 0.12), (0.16, w - 0.12))))
+        place(pin("2", layer=self.l_m1, shape=box((l - 0.16, 0.12), (l + 0.16, w - 0.12))))
+
+    @cell(name="sg13_mim_cap")
+    def mim_cap(self, w: num = 2.0, l: num = 2.0) -> Structure:
+        if w < 1.0 or l < 1.0:
+            fail("SG13G2 MIM geometry is below the public minimum")
+        place(box((0, 0), (w, l)), layer=layer(36, 0))
+        place(box((0.2, 0.2), (w - 0.2, l - 0.2)), layer=self.l_m1)
+        place(pin("PLUS", layer=self.l_m1, shape=box((0.2, 0.2), (w - 0.2, l - 0.2))))
+        place(box((0.35, 0.35), (w - 0.35, l - 0.35)), layer=layer(129, 0))
+        place(pin("MINUS", layer=layer(129, 0), shape=box((0.35, 0.35), (w - 0.35, l - 0.35))))
+
+    @cell(name="sg13_diode")
+    def diode(self, w: num = 1.0, l: num = 1.0) -> Structure:
+        if w < 0.5 or l < 0.5:
+            fail("SG13G2 diode geometry is below the public minimum")
+        active = box((0, 0), (w, l))
+        place(active, layer=self.l_activ)
+        place(active.grow(0.16), layer=self.l_nsd)
+        place(box((0.16, 0.16), (w - 0.16, l - 0.16)), layer=self.l_psd)
+        place(box((0.08, 0.08), (0.32, l - 0.08)), layer=self.l_m1)
+        place(box((w - 0.32, 0.08), (w - 0.08, l - 0.08)), layer=self.l_m1)
+        place(pin("A", layer=self.l_m1, shape=box((0.08, 0.08), (0.32, l - 0.08))))
+        place(pin("K", layer=self.l_m1, shape=box((w - 0.32, 0.08), (w - 0.08, l - 0.08))))
+
     @cell(name="sg13_ptap_l{name_num(l)}")
     def ptap(self, l: num = 1.5) -> Structure:
         if l < 0.78:
@@ -102,3 +137,4 @@ class IHP_SG13G2(BaseTech):
         place(box((0.11, 0.24), (0.41, 0.54)), layer=self.l_m1)
         place(pin("B", layer=self.l_m1, shape=box((0.11, 0.24), (0.41, 0.54))))
 tech_impl = IHP_SG13G2
+

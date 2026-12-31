@@ -1,4 +1,3 @@
-﻿# Symbols
+# SG13G2 symbols
 
-The first milestone records only the four-terminal LV NMOS and PMOS model interfaces.
-RNL symbol objects will be added after the upstream symbol conventions are converted.
+RNL 0.4 declarations are generated from the upstream subcircuit headers. `catalog.json` contains 34 interfaces and 103 logical pins. Numeric upstream terminals are represented as `T1`, `T2` and so on in RNL because RNL requires identifier-like terminal names. The original terminal order remains in `devices.csv` and `device_families.json`.

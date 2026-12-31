@@ -1,22 +1,245 @@
-﻿@RNL(type="header") {
+@RNL(type="header") {
   @VERSION("0.4");
-  @PACKAGE(name="pdk-ihp-sg13g2", version="0.1");
-  @DEVICE(name="sg13_lv_nmos", model="sg13_lv_nmos", terminals=["D", "G", "S", "B"], type="nmos");
-  @DEVICE(name="sg13_lv_pmos", model="sg13_lv_pmos", terminals=["D", "G", "S", "B"], type="pmos");
+  @PACKAGE(name="pdk-ihp-sg13g2", version="0.2");
+  @DEVICE(name="npn13G2", model="npn13G2", terminals=["c", "b", "e", "bn"], type="bjt");
+  @DEVICE(name="npn13G2_5t", model="npn13G2_5t", terminals=["c", "b", "e", "bn", "t"], type="bjt");
+  @DEVICE(name="npn13G2l", model="npn13G2l", terminals=["c", "b", "e", "bn"], type="bjt");
+  @DEVICE(name="npn13G2l_5t", model="npn13G2l_5t", terminals=["c", "b", "e", "bn", "t"], type="bjt");
+  @DEVICE(name="npn13G2v", model="npn13G2v", terminals=["c", "b", "e", "bn"], type="bjt");
+  @DEVICE(name="npn13G2v_5t", model="npn13G2v_5t", terminals=["c", "b", "e", "bn", "t"], type="bjt");
+  @DEVICE(name="pnpMPA", model="pnpMPA", terminals=["c", "b", "e"], type="bjt");
+  @DEVICE(name="cap_cmim", model="cap_cmim", terminals=["PLUS", "MINUS"], type="capacitor");
+  @DEVICE(name="cap_rfcmim", model="cap_rfcmim", terminals=["PLUS", "MINUS", "bn"], type="capacitor");
+  @DEVICE(name="sg13_hv_svaricap", model="sg13_hv_svaricap", terminals=["G1", "W", "G2", "bn"], type="capacitor");
+  @DEVICE(name="dantenna", model="dantenna", terminals=["T1", "T2"], type="diode");
+  @DEVICE(name="ddnwpsub", model="ddnwpsub", terminals=["NWell", "bn"], type="diode");
+  @DEVICE(name="diodevdd_2kv", model="diodevdd_2kv", terminals=["VDD", "PAD", "VSS"], type="diode");
+  @DEVICE(name="diodevdd_4kv", model="diodevdd_4kv", terminals=["VDD", "PAD", "VSS"], type="diode");
+  @DEVICE(name="diodevss_2kv", model="diodevss_2kv", terminals=["VDD", "PAD", "VSS"], type="diode");
+  @DEVICE(name="diodevss_4kv", model="diodevss_4kv", terminals=["VDD", "PAD", "VSS"], type="diode");
+  @DEVICE(name="dpantenna", model="dpantenna", terminals=["T1", "T2"], type="diode");
+  @DEVICE(name="dpwdnw", model="dpwdnw", terminals=["isosub", "NWell"], type="diode");
+  @DEVICE(name="schottky_nbl1", model="schottky_nbl1", terminals=["A", "C", "S"], type="diode");
+  @DEVICE(name="bondpad", model="bondpad", terminals=["PAD"], type="io");
+  @DEVICE(name="nmoscl_2", model="nmoscl_2", terminals=["VDD", "VSS"], type="mos_hv");
+  @DEVICE(name="nmoscl_4", model="nmoscl_4", terminals=["VDD", "VSS"], type="mos_hv");
+  @DEVICE(name="sg13_hv_nmos", model="sg13_hv_nmos", terminals=["d", "g", "s", "b"], type="mos_hv");
+  @DEVICE(name="sg13_hv_pmos", model="sg13_hv_pmos", terminals=["d", "g", "s", "b"], type="mos_hv");
+  @DEVICE(name="sg13_lv_nmos", model="sg13_lv_nmos", terminals=["d", "g", "s", "b"], type="mos_lv");
+  @DEVICE(name="sg13_lv_pmos", model="sg13_lv_pmos", terminals=["d", "g", "s", "b"], type="mos_lv");
+  @DEVICE(name="ntap1", model="ntap1", terminals=["T1", "T2"], type="resistor");
+  @DEVICE(name="ptap1", model="ptap1", terminals=["T1", "T2"], type="resistor");
+  @DEVICE(name="rhigh", model="rhigh", terminals=["T1", "T2", "bn"], type="resistor");
+  @DEVICE(name="Rparasitic", model="Rparasitic", terminals=["T1", "T2"], type="resistor");
+  @DEVICE(name="rppd", model="rppd", terminals=["T1", "T2", "bn"], type="resistor");
+  @DEVICE(name="rsil", model="rsil", terminals=["T1", "T2", "bn"], type="resistor");
+  @DEVICE(name="cparasitic", model="cparasitic", terminals=["PLUS", "MINUS"], type="utility");
+  @DEVICE(name="isolbox", model="isolbox", terminals=["isosub", "NWell", "bn"], type="utility");
 }
 @RNL {
-  $IHP_SG13G2_nmos = @DEFINE-SYMBOL {
-    %D = (2, 3) @PIN(terminal="D", direction="right");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %S = (2, -3) @PIN(terminal="S", direction="right");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    (0, 0) @RECTANGLE(width=2, height=4);
+  $IHP_SG13G2_npn13G2 = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
   };
-  $IHP_SG13G2_pmos = @DEFINE-SYMBOL {
-    %D = (2, -3) @PIN(terminal="D", direction="right");
-    %G = (-2, 0) @PIN(terminal="G", direction="left");
-    %S = (2, 3) @PIN(terminal="S", direction="right");
-    %B = (2, 0) @PIN(terminal="B", direction="right");
-    (0, 0) @RECTANGLE(width=2, height=4);
+  $IHP_SG13G2_npn13G2_5t = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    %t = (-3, 3) @PIN(terminal="t", direction="left");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_npn13G2l = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_npn13G2l_5t = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    %t = (-3, 3) @PIN(terminal="t", direction="left");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_npn13G2v = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_npn13G2v_5t = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    %t = (-3, 3) @PIN(terminal="t", direction="left");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_pnpMPA = @DEFINE-SYMBOL {
+    %c = (-3, 0) @PIN(terminal="c", direction="left");
+    %b = (3, 0) @PIN(terminal="b", direction="right");
+    %e = (0, 3) @PIN(terminal="e", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_cap_cmim = @DEFINE-SYMBOL {
+    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
+    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_cap_rfcmim = @DEFINE-SYMBOL {
+    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
+    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
+    %bn = (0, 3) @PIN(terminal="bn", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_sg13_hv_svaricap = @DEFINE-SYMBOL {
+    %G1 = (-3, 0) @PIN(terminal="G1", direction="left");
+    %W = (3, 0) @PIN(terminal="W", direction="right");
+    %G2 = (0, 3) @PIN(terminal="G2", direction="up");
+    %bn = (0, -3) @PIN(terminal="bn", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_dantenna = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_ddnwpsub = @DEFINE-SYMBOL {
+    %NWell = (-3, 0) @PIN(terminal="NWell", direction="left");
+    %bn = (3, 0) @PIN(terminal="bn", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_diodevdd_2kv = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %PAD = (3, 0) @PIN(terminal="PAD", direction="right");
+    %VSS = (0, 3) @PIN(terminal="VSS", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_diodevdd_4kv = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %PAD = (3, 0) @PIN(terminal="PAD", direction="right");
+    %VSS = (0, 3) @PIN(terminal="VSS", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_diodevss_2kv = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %PAD = (3, 0) @PIN(terminal="PAD", direction="right");
+    %VSS = (0, 3) @PIN(terminal="VSS", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_diodevss_4kv = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %PAD = (3, 0) @PIN(terminal="PAD", direction="right");
+    %VSS = (0, 3) @PIN(terminal="VSS", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_dpantenna = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_dpwdnw = @DEFINE-SYMBOL {
+    %isosub = (-3, 0) @PIN(terminal="isosub", direction="left");
+    %NWell = (3, 0) @PIN(terminal="NWell", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_schottky_nbl1 = @DEFINE-SYMBOL {
+    %A = (-3, 0) @PIN(terminal="A", direction="left");
+    %C = (3, 0) @PIN(terminal="C", direction="right");
+    %S = (0, 3) @PIN(terminal="S", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_bondpad = @DEFINE-SYMBOL {
+    %PAD = (-3, 0) @PIN(terminal="PAD", direction="left");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_nmoscl_2 = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %VSS = (3, 0) @PIN(terminal="VSS", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_nmoscl_4 = @DEFINE-SYMBOL {
+    %VDD = (-3, 0) @PIN(terminal="VDD", direction="left");
+    %VSS = (3, 0) @PIN(terminal="VSS", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_sg13_hv_nmos = @DEFINE-SYMBOL {
+    %d = (-3, 0) @PIN(terminal="d", direction="left");
+    %g = (3, 0) @PIN(terminal="g", direction="right");
+    %s = (0, 3) @PIN(terminal="s", direction="up");
+    %b = (0, -3) @PIN(terminal="b", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_sg13_hv_pmos = @DEFINE-SYMBOL {
+    %d = (-3, 0) @PIN(terminal="d", direction="left");
+    %g = (3, 0) @PIN(terminal="g", direction="right");
+    %s = (0, 3) @PIN(terminal="s", direction="up");
+    %b = (0, -3) @PIN(terminal="b", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_sg13_lv_nmos = @DEFINE-SYMBOL {
+    %d = (-3, 0) @PIN(terminal="d", direction="left");
+    %g = (3, 0) @PIN(terminal="g", direction="right");
+    %s = (0, 3) @PIN(terminal="s", direction="up");
+    %b = (0, -3) @PIN(terminal="b", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_sg13_lv_pmos = @DEFINE-SYMBOL {
+    %d = (-3, 0) @PIN(terminal="d", direction="left");
+    %g = (3, 0) @PIN(terminal="g", direction="right");
+    %s = (0, 3) @PIN(terminal="s", direction="up");
+    %b = (0, -3) @PIN(terminal="b", direction="down");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_ntap1 = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_ptap1 = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_rhigh = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    %bn = (0, 3) @PIN(terminal="bn", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_Rparasitic = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_rppd = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    %bn = (0, 3) @PIN(terminal="bn", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_rsil = @DEFINE-SYMBOL {
+    %T1 = (-3, 0) @PIN(terminal="T1", direction="left");
+    %T2 = (3, 0) @PIN(terminal="T2", direction="right");
+    %bn = (0, 3) @PIN(terminal="bn", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_cparasitic = @DEFINE-SYMBOL {
+    %PLUS = (-3, 0) @PIN(terminal="PLUS", direction="left");
+    %MINUS = (3, 0) @PIN(terminal="MINUS", direction="right");
+    (0, 0) @RECTANGLE(width=3, height=3);
+  };
+  $IHP_SG13G2_isolbox = @DEFINE-SYMBOL {
+    %isosub = (-3, 0) @PIN(terminal="isosub", direction="left");
+    %NWell = (3, 0) @PIN(terminal="NWell", direction="right");
+    %bn = (0, 3) @PIN(terminal="bn", direction="up");
+    (0, 0) @RECTANGLE(width=3, height=3);
   };
 }

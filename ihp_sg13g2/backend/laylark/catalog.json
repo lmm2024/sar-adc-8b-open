@@ -1,46 +1,26 @@
 {
-    "external":  [
-                     "npn13G2",
-                     "npn13G2_5t",
-                     "npn13G2l",
-                     "npn13G2l_5t",
-                     "npn13G2v",
-                     "npn13G2v_5t",
-                     "pnpMPA",
-                     "cap_cmim",
-                     "cap_rfcmim",
-                     "cparasitic",
-                     "rsil",
-                     "rhigh",
-                     "rppd",
-                     "Rparasitic",
-                     "ptap1",
-                     "ntap1",
-                     "schottky_nbl1",
-                     "dantenna",
-                     "dpantenna",
-                     "isolbox",
-                     "dpwdnw",
-                     "ddnwpsub",
-                     "bondpad",
-                     "diodevdd_2kv",
-                     "diodevdd_4kv",
-                     "diodevss_2kv",
-                     "diodevss_4kv",
-                     "nmoscl_2",
-                     "nmoscl_4"
-                 ],
-    "schema":  "plain-analog-laylark-catalog/1",
-    "native":  [
-                   "sg13_lv_nmos",
-                   "sg13_lv_pmos",
-                   "sg13_hv_nmos",
-                   "sg13_hv_pmos",
-                   "sg13_rpoly",
-                   "sg13_mim_cap",
-                   "sg13_diode",
-                   "sg13_via_m1_m2",
-                   "sg13_ptap"
-               ],
-    "pdk":  "ihp_sg13g2"
+  "schema": "plain-analog-laylark-catalog/1",
+  "pdk": "ihp_sg13g2",
+  "native_exact": [
+    "sg13_lv_nmos",
+    "sg13_lv_pmos"
+  ],
+  "native_generic": [
+    "rpoly",
+    "mim_cap",
+    "diode"
+  ],
+  "upstream_official": [
+    "mos_hv",
+    "bjt",
+    "utility",
+    "io",
+    "stdcell",
+    "bondpad",
+    "esd",
+    "clamp",
+    "tap",
+    "antenna"
+  ],
+  "notes": "Native exact cells are reviewed LV CMOS. Generic native cells provide layer-correct construction templates for resistor, MIM and diode families. Official per-device PCells remain sourced from the pinned upstream tree."
 }

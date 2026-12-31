@@ -2,36 +2,44 @@
 
 This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PDK at commit `84374023ee8b4b126bebbba67fcbada0a9c0ff0b`.
 
-## Included in the installable pack
+## What is delivered
 
-- all 32 public IHP ngspice model libraries and the 84-cell standard-cell SPICE view
-- 34 extracted public subcircuit interfaces in `devices.csv`
-- RNL 0.4 symbol declarations and catalog for all 34 interfaces
-- family-aware parameter callbacks for MOS, resistor, capacitor, diode, BJT and IO interfaces
-- native Laylark cells for LV/HV MOS, PolyRes, MIM, diode, M1-M2 via and PTAP
+- all public IHP ngspice model libraries and the SG13G2 standard-cell SPICE view
+- 34 extracted public subcircuit interfaces with terminal order preserved in `devices.csv`
+- RNL 0.4 symbols and catalog for all 34 interfaces
+- family-aware Python callbacks with strict geometry checks
+- reviewed native Laylark cells for LV CMOS, M1-M2 via, PTAP, and layer-correct passive/diode templates
 - official IHP DRC, LVS and PEX entry points
-- a full upstream inventory covering KLayout, Magic, Netgen, GDSFactory, OpenEMS, IO, SRAM, standard-cell and primitive trees
+- deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
-## Reproducing the full upstream tree
+The native Laylark catalog is intentionally explicit. Only cells listed under `native_exact` are represented as exact reviewed native generators. Generic templates are listed under `native_generic`. HV MOS, BJT, IO, bondpad, ESD, antenna, and the remaining complex devices resolve to the pinned official IHP implementation through the external PDK root. They are not relabeled as native Laylark cells.
 
-The complete public IHP source is intentionally resolved from its pinned upstream commit. Run:
+## Obtain and verify the complete upstream tree
 
-```text
-python -B scripts/fetch_upstream.py .plain-analog/ihp_sg13g2
+Keep the large public source tree outside Git under the PlainAnalog private-PDK root:
+
+```powershell
+$env:PLAIN_ANALOG_PRIVATE_PDK_HOME = 'E:\path\to\plain-analog-private\pdks'
+python -B scripts/fetch_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
+python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2" --json
 ```
 
-The generated directory is the source for `PLAIN_ANALOG_PRIVATE_PDK_HOME` and contains the official decks, PCells, GDS, LEF, CDL, Liberty and extraction data. `UPSTREAM_INVENTORY.json` records the exact tree scope and local counts used for this conversion.
+`verify_upstream.py` checks the pinned commit, every inventory subtree, file count, byte count, the official PyCell entry points and the model directory. This is the acceptance gate for the full public IHP source tree. It does not silently accept a partial checkout.
 
 ## Local checks
 
-```text
-python -B pdk.py check ihp_sg13g2 --tools --hashes --json
+Use the RNL and Laylark binaries from the same PlainAnalog prefix. An older RNL 0.5.x on `PATH` cannot parse RNL 0.4.
+
+```powershell
+$env:RNL_CLI = "$env:PLAIN_ANALOG_HOME\bin\rnl.exe"
+python -B ..\pdk.py check ihp_sg13g2 --tools --hashes --json
 python -B frontend/callbacks/callback.py verify
+python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2" --json
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner tt
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ss
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ff
-python -B verification/run_drc.py --private-pdk <ihp-root>
-python -B verification/run_lvs.py --private-pdk <ihp-root>
+python -B verification/run_drc.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
+python -B verification/run_lvs.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 ```
 
-The native sample is a clean DRC and Laylark full-replay fixture. The official LVS fixture is the upstream LV NMOS sample. Device-specific official LVS and extraction runs use the fetched pinned upstream tree.
+The native sample is a clean DRC and Laylark full-replay fixture. Official device-family PCells and the full official verification decks are supplied by the verified pinned upstream tree.
